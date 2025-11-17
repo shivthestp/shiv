@@ -1,0 +1,63 @@
+body {
+    /* Full screen center alignment */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1a1a2e; /* Dark background */
+    color: #ffffff;
+    flex-direction: column;
+    text-align: center;
+}
+
+.main-name {
+    /* Big Text Styling */
+    font-size: 8rem; /* Large font size */
+    font-weight: 900;
+    letter-spacing: 5px;
+    cursor: default;
+    
+    /* Initially invisible text (transparent) */
+    color: transparent; 
+    
+    /* Using background clip to apply gradient only to the text */
+    background-image: linear-gradient(90deg, #4CAF50, #2196F3, #FFEB3B); /* Initial Gradient */
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-size: 200% 100%; /* Double the size for animation effect */
+    background-position: 100% 0; /* Initial position at the end */
+    
+    transition: background-position 0.5s ease-out; /* Smooth transition for hover effect */
+}
+
+/* Water Wave/Gradient Fill Animation on Hover */
+.main-name:hover {
+    /* On hover, move the background position to the start (100% -> 0%) */
+    background-position: 0% 0; 
+    /* Water wave effect ke liye color grading change ka illusion */
+    background-image: linear-gradient(90deg, #FFEB3B, #2196F3, #4CAF50); /* Gradient change */
+    
+    /* Extra subtle pulse effect for water-like feel */
+    animation: wavePulse 1.5s infinite alternate;
+}
+
+/* Optional: Water Wave Pulse Keyframes */
+@keyframes wavePulse {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
+    }
+    100% {
+        transform: scale(1.02);
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+}
+
+.sub-details p {
+    /* Subheading Styling */
+    font-size: 1.2rem;
+    margin: 5px 0;
+    color: #b3b3cc; /* Light gray color */
+}
